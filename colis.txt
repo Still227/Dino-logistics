@@ -3,3 +3,4 @@ DINO1002 : REJETÉ - Marchandise interdite (0%)
 DINO1003 : Arrivé au Niger - Prêt pour retrait (100%  
 DINO1235 : Colis de Chamsou- Prêt pour retrait (100%)
   
+SM123 : Colis de Ismael en cours te traitement 
