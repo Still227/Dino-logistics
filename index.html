@@ -4,42 +4,40 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dino Excel - Logistique Internationale</title>
-    <!-- Font Awesome pour les icônes -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Lien vers le fichier CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<!-- Effet de vague lumineuse en arrière-plan -->
-<div class="aurora-bg"></div>
+    <!-- Vague lumineuse en arrière-plan -->
+    <div class="aurora-bg"></div>
     
-    <!-- Les étoiles scintillantes en arrière-plan -->
+    <!-- Étoiles scintillantes -->
     <div class="star-cluster">
-        <div class="star" style="top: 15%; left: 10%; animation-delay: 0s;">✦</div>
-        <div class="star" style="top: 25%; left: 85%; animation-delay: 1s;">✦</div>
-        <div class="star" style="top: 45%; left: 70%; animation-delay: 0.5s;">✦</div>
-        <div class="star" style="top: 65%; left: 15%; animation-delay: 1.5s;">✦</div>
-        <div class="star" style="top: 80%; left: 80%; animation-delay: 2s;">✦</div>
+        <div class="star" style="top: 12%; left: 10%; animation-delay: 0s;">✦</div>
+        <div class="star" style="top: 22%; left: 85%; animation-delay: 1s;">✦</div>
+        <div class="star" style="top: 45%; left: 88%; animation-delay: 0.5s;">✦</div>
+        <div class="star" style="top: 65%; left: 8%; animation-delay: 1.5s;">✦</div>
+        <div class="star" style="top: 82%; left: 82%; animation-delay: 2s;">✦</div>
     </div>
 
     <div class="container">
-        <!-- 1. En-tête avec Menu de Navigation -->
+        <!-- 1. En-tête -->
         <header>
             <div class="logo-area">
                 <div class="logo">DINO EXCEL</div>
                 <div class="header-actions">
                     <span class="whatsapp-text">Discutez avec nous :</span>
-                    <a href="https://wa.me/22789481145" class="whatsapp-btn" target="_blank">
+                    <a href="https://wa.me/22789481145" class="social-btn whatsapp-btn" target="_blank" title="WhatsApp">
                         <i class="fa-brands fa-whatsapp"></i>
                     </a>
-                    <a href="https://t.me/votre_username" class="telegram-btn" target="_blank">
-                        <i class="fa-paper-plane fas"></i>
+                    <a href="https://t.me/votre_username" class="social-btn telegram-btn" target="_blank" title="Telegram">
+                        <i class="fa-solid fa-paper-plane"></i>
                     </a>
                 </div>
             </div>
             <nav>
                 <a href="#services">Services</a>
-                <a href="#num-colis-saisie">Suivi</a>
+                <a href="#suivi">Suivi</a>
                 <a href="#devis">Devis</a>
                 <a href="#commentaires">Avis</a>
                 <a href="#contact">Contact</a>
@@ -49,44 +47,41 @@
         <!-- Badge Statut -->
         <div class="badge">Logistique Internationale</div>
 
-        <!-- Titre avec effet d'écriture -->
+        <!-- Titre -->
         <div class="welcome-box">
             <div class="welcome-title">Bienvenue</div>
         </div>
 
-        <!-- Alerte Fret Principal -->
-        <div class="alert-box">
-            <div class="status-dot"></div>
-            <div class="alert-text">
-                Fret de la semaine : <strong>Départ validé (Dans les temps)</strong>
-                
-                <!-- Barre de recherche Dino Excel -->
-                <div style="text-align: center; margin: 30px auto; padding: 20px; background: rgba(168, 85, 247, 0.1); border-radius: 10px; max-width: 400px;">
-                    <h3 style="margin-top: 0; color: white;">📦 Suivi de Colis Individuel</h3>
-                    <input type="text" id="num-colis-saisie" placeholder="Entrez votre numéro (Ex: DINO1001)" style="padding: 10px; width: 80%; border: 1px solid #a855f7; border-radius: 5px; text-align: center; font-size: 16px;">
-                    <button id="bouton-recherche-colis" style="margin-top: 10px; padding: 10px 20px; background-color: #a855f7; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; width: 85%;">Rechercher mon colis</button>
-                    <div id="statut-colis-resultat" style="margin-top: 15px; font-weight: bold; font-size: 16px;"></div>
-                </div>
-                
+        <!-- Alerte Fret & Suivi de colis -->
+        <div class="alert-box" id="suivi">
+            <div class="fret-status">
+                <span class="status-dot"></span>
+                <span>Fret de la semaine : <strong>Départ validé (Dans les temps)</strong></span>
+            </div>
+            
+            <div class="tracking-box">
+                <h3>📦 Suivi de Colis Individuel</h3>
+                <input type="text" id="num-colis-saisie" placeholder="Entrez votre numéro (Ex: DINO1001)">
+                <button id="bouton-recherche-colis" class="btn-action">Rechercher mon colis</button>
+                <div id="statut-colis-resultat"></div>
             </div>
         </div>
 
-        <!-- Carte Principale Historique -->
+        <!-- Carte Principale -->
         <div class="card main-route">
             <div class="route-title">CHINE 🇨🇳 ➔ NIGER 🇳🇪</div>
             <div class="route-desc">
                 De la Chine au Niger, en passant par toute l'Afrique.
             </div>
-            <button class="btn-action">Achat & Approvisionnement</button>
+            <a href="#devis" class="btn-action btn-link">Achat & Approvisionnement</a>
             <div class="sub-service-desc">
                 Nous achetons pour vous en Chine avec une sécurité totale.
             </div>
         </div>
 
         <!-- 2. Section Nos Services -->
+        <h2 class="section-title">Nos Services</h2>
         <section id="services">
-            <h2 class="section-title">Nos Services</h2>
-            
             <div class="card">
                 <h3>🛒 Achat en Chine</h3>
                 <p>Nous achetons vos produits directement auprès de fournisseurs fiables.</p>
@@ -116,60 +111,64 @@
         <!-- 3. Section Demande de devis -->
         <section id="devis">
             <h2 class="section-title">Demander un devis</h2>
-            <form id="devisForm">
-                <input type="text" placeholder="Nom complet" required>
-                <input type="tel" placeholder="Téléphone" required>
-                <input type="email" placeholder="Email">
-                <input type="text" placeholder="Pays">
-                <input type="text" placeholder="Ville">
-                <select>
-                    <option>Transport aérien</option>
-                    <option>Transport maritime</option>
-                </select>
-                <textarea placeholder="Décrivez votre marchandise"></textarea>
-                <button type="submit" class="btn-action">Recevoir un devis</button>
-            </form>
+            <div class="card">
+                <form id="devisForm">
+                    <input type="text" placeholder="Nom complet" required>
+                    <input type="tel" placeholder="Téléphone" required>
+                    <input type="email" placeholder="Email">
+                    <input type="text" placeholder="Pays">
+                    <input type="text" placeholder="Ville">
+                    <select>
+                        <option value="Transport aérien">Transport aérien</option>
+                        <option value="Transport maritime">Transport maritime</option>
+                    </select>
+                    <textarea rows="4" placeholder="Décrivez votre marchandise"></textarea>
+                    <button type="submit" class="btn-action">Recevoir un devis</button>
+                </form>
+            </div>
         </section>
 
-        <!-- 5. Section Commentaires -->
+        <!-- 4. Section Commentaires -->
         <section id="commentaires">
             <h2 class="section-title">Votre avis</h2>
-            <form action="https://formsubmit.co/Chamsoudineboubacar172@gmail.com" method="POST">
-                <input type="hidden" name="_next" value="http://localhost:8080">
-                <input type="hidden" name="_captcha" value="false">
-                
-                <input type="text" name="Nom" placeholder="Votre nom" required>
-                <input type="email" name="Email" placeholder="Votre email">
-                <select name="Note">
-                    <option>⭐⭐⭐⭐⭐</option>
-                    <option>⭐⭐⭐⭐</option>
-                    <option>⭐⭐⭐</option>
-                    <option>⭐⭐</option>
-                    <option>⭐</option>
-                </select>
-                <textarea name="Commentaire" placeholder="Votre commentaire" required></textarea>
-                <button type="submit" class="btn-action">Envoyer</button>
-            </form>
+            <div class="card">
+                <form action="https://formsubmit.co/Chamsoudineboubacar172@gmail.com" method="POST">
+                    <input type="hidden" name="_subject" value="Nouvel avis client - Dino Excel">
+                    <input type="hidden" name="_captcha" value="false">
+                    
+                    <input type="text" name="Nom" placeholder="Votre nom" required>
+                    <input type="email" name="Email" placeholder="Votre email">
+                    <select name="Note">
+                        <option value="5 étoiles">⭐⭐⭐⭐⭐ (Excellent)</option>
+                        <option value="4 étoiles">⭐⭐⭐⭐ (Très bien)</option>
+                        <option value="3 étoiles">⭐⭐⭐ (Bien)</option>
+                        <option value="2 étoiles">⭐⭐ (Moyen)</option>
+                        <option value="1 étoile">⭐ (Décevant)</option>
+                    </select>
+                    <textarea name="Commentaire" rows="3" placeholder="Votre commentaire" required></textarea>
+                    <button type="submit" class="btn-action">Envoyer</button>
+                </form>
+            </div>
         </section>
 
-        <!-- 6. Section FAQ -->
+        <!-- 5. Section FAQ -->
         <section id="faq">
             <h2 class="section-title">FAQ</h2>
             <div class="card">
                 <p><b>Quels pays desservez-vous ?</b></p>
-                <p style="color: #94a3b8; margin-top: 5px;">Toute l'Afrique.</p>
+                <p class="muted-text">Toute l'Afrique.</p>
             </div>
             <div class="card">
                 <p><b>Quel est le délai ?</b></p>
-                <p style="color: #94a3b8; margin-top: 5px;">Selon le mode de transport choisi.</p>
+                <p class="muted-text">Selon le mode de transport choisi.</p>
             </div>
             <div class="card">
                 <p><b>Le colis est-il assuré ?</b></p>
-                <p style="color: #94a3b8; margin-top: 5px;">Oui selon l'offre choisie.</p>
+                <p class="muted-text">Oui selon l'offre choisie.</p>
             </div>
         </section>
 
-        <!-- 7. Conditions d'utilisation -->
+        <!-- 6. Conditions d'utilisation -->
         <section id="conditions">
             <h2 class="section-title">Conditions d'utilisation</h2>
             <div class="card terms-card">
@@ -182,7 +181,7 @@
             </div>
         </section>
 
-        <!-- 8. Pied de page -->
+        <!-- 7. Pied de page -->
         <footer id="contact">
             <h3>DINO EXCEL LOGISTICS</h3>
             <div class="contact-info">
