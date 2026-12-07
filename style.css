@@ -6,15 +6,19 @@
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
+html {
+    scroll-behavior: smooth; /* Défilement fluide lors du clic sur les liens du menu */
+}
+
 body {
-    background-color: #030014 !important; /* Fond sombre profond */
+    background-color: #030014 !important;
     color: #ffffff;
     overflow-x: hidden;
     position: relative;
     min-height: 100vh;
 }
 
-/* --- EFFET AURORA NEON (VAGUE LUMINEUSE EN ARRIÈRE-PLAN) --- */
+/* --- EFFET AURORA NEON --- */
 .aurora-bg {
     position: fixed;
     top: -10%;
@@ -29,23 +33,23 @@ body {
 }
 
 @keyframes auroraMove {
-    0% {
-        transform: translate(0, 0) rotate(0deg) scale(1);
-    }
-    50% {
-        transform: translate(-15%, 10%) rotate(10deg) scale(1.15);
-    }
-    100% {
-        transform: translate(10%, -10%) rotate(-10deg) scale(0.9);
-    }
+    0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+    50% { transform: translate(-15%, 10%) rotate(10deg) scale(1.15); }
+    100% { transform: translate(10%, -10%) rotate(-10deg) scale(0.9); }
 }
 
-/* --- CONTENEUR PRINCIPAL (BIEN CADRÉ ET CENTRÉ SUR ORDINATEUR) --- */
+/* --- CONTENEUR PRINCIPAL --- */
 .container {
     width: 100%;
     max-width: 900px;
     margin: 0 auto;
     padding: 20px;
+    animation: fadeInPage 0.8s ease-out;
+}
+
+@keyframes fadeInPage {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 /* --- EN-TÊTE ET NAVIGATION --- */
@@ -62,6 +66,12 @@ header {
     font-weight: bold;
     letter-spacing: 2px;
     color: #ffffff;
+    text-shadow: 0 0 15px rgba(168, 85, 247, 0.5);
+    transition: transform 0.3s ease;
+}
+
+.logo:hover {
+    transform: scale(1.05);
 }
 
 .header-actions {
@@ -81,11 +91,29 @@ nav a {
     color: #cbd5e1;
     text-decoration: none;
     font-size: 0.95rem;
-    transition: color 0.3s;
+    position: relative;
+    padding-bottom: 4px;
+    transition: color 0.3s ease;
+}
+
+/* Ligne néon qui s'étire sous les liens au survol */
+nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background: linear-gradient(90deg, #38bdf8, #a855f7);
+    transition: width 0.3s ease;
 }
 
 nav a:hover {
-    color: #a855f7;
+    color: #ffffff;
+}
+
+nav a:hover::after {
+    width: 100%;
 }
 
 /* --- BADGES ET TITRES --- */
@@ -98,6 +126,12 @@ nav a:hover {
     font-size: 0.85rem;
     color: #c084fc;
     margin-bottom: 15px;
+    animation: pulseBadge 3s infinite ease-in-out;
+}
+
+@keyframes pulseBadge {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.4); }
+    50% { box-shadow: 0 0 15px 3px rgba(168, 85, 247, 0.2); }
 }
 
 .welcome-box {
@@ -107,25 +141,37 @@ nav a:hover {
 .welcome-title {
     font-size: 2.2rem;
     font-weight: 800;
+    background: linear-gradient(90deg, #ffffff, #c084fc, #38bdf8, #ffffff);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shineText 5s linear infinite;
+}
+
+@keyframes shineText {
+    to { background-position: 200% center; }
 }
 
 /* --- ALERTES ET CARTES DE CONTENU --- */
-.alert-box {
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 12px;
-    padding: 20px;
-    margin-bottom: 25px;
-    backdrop-filter: blur(10px);
-}
-
-.card {
+.alert-box, .card {
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 12px;
     padding: 20px;
     margin-bottom: 15px;
     backdrop-filter: blur(10px);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.alert-box {
+    margin-bottom: 25px;
+}
+
+/* Effet d'élévation au survol des cartes */
+.card:hover, .alert-box:hover {
+    transform: translateY(-5px);
+    border-color: rgba(168, 85, 247, 0.5);
+    box-shadow: 0 10px 25px -5px rgba(168, 85, 247, 0.2);
 }
 
 .section-title {
@@ -144,6 +190,14 @@ input, select, textarea {
     border: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: 8px;
     color: white;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #a855f7;
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 12px rgba(168, 85, 247, 0.3);
 }
 
 .btn-action {
@@ -155,9 +209,53 @@ input, select, textarea {
     color: white;
     font-weight: bold;
     cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
 }
 
-/* --- ADAPTATION POUR GRAND ÉCRAN / ORDINATEUR --- */
+.btn-action:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(168, 85, 247, 0.5);
+}
+
+.btn-action:active {
+    transform: scale(0.98);
+}
+
+/* --- CLASSES D'ANIMATIONS JS (SCROLL & RÉSULTATS) --- */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.7s cubic-bezier(0.5, 0, 0, 1);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.result-pop {
+    animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.shake-error {
+    animation: shake 0.4s ease-in-out;
+}
+
+@keyframes popIn {
+    0% { opacity: 0; transform: scale(0.9); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    50% { transform: translateX(6px); }
+    75% { transform: translateX(-6px); }
+}
+
+/* --- ADAPTATION POUR GRAND ÉCRAN --- */
 @media (min-width: 768px) {
     header {
         flex-direction: row;
@@ -169,4 +267,4 @@ input, select, textarea {
         grid-template-columns: repeat(2, 1fr);
         gap: 15px;
     }
-}
+        }
