@@ -1,4 +1,4 @@
-/* --- REGLES DE BASE --- */
+/* --- RÈGLES DE BASE --- */
 * {
     margin: 0;
     padding: 0;
@@ -7,7 +7,7 @@
 }
 
 html {
-    scroll-behavior: smooth; /* Défilement fluide lors du clic sur les liens du menu */
+    scroll-behavior: smooth;
 }
 
 body {
@@ -16,6 +16,7 @@ body {
     overflow-x: hidden;
     position: relative;
     min-height: 100vh;
+    line-height: 1.6;
 }
 
 /* --- EFFET AURORA NEON --- */
@@ -25,9 +26,9 @@ body {
     right: -10%;
     width: 120vw;
     height: 120vh;
-    background: radial-gradient(circle at center, rgba(56, 189, 248, 0.4) 0%, rgba(168, 85, 247, 0.3) 35%, rgba(3, 0, 20, 0) 70%);
+    background: radial-gradient(circle at center, rgba(56, 189, 248, 0.35) 0%, rgba(168, 85, 247, 0.28) 35%, rgba(3, 0, 20, 0) 70%);
     filter: blur(80px);
-    z-index: -1;
+    z-index: -2;
     animation: auroraMove 10s infinite alternate ease-in-out;
     pointer-events: none;
 }
@@ -36,6 +37,30 @@ body {
     0% { transform: translate(0, 0) rotate(0deg) scale(1); }
     50% { transform: translate(-15%, 10%) rotate(10deg) scale(1.15); }
     100% { transform: translate(10%, -10%) rotate(-10deg) scale(0.9); }
+}
+
+/* --- ÉTOILES SCINTILLANTES --- */
+.star-cluster {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.star {
+    position: absolute;
+    color: #c084fc;
+    font-size: 1.2rem;
+    opacity: 0.3;
+    animation: twinkle 3s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(0.8); text-shadow: none; }
+    50% { opacity: 1; transform: scale(1.3); text-shadow: 0 0 10px #a855f7; }
 }
 
 /* --- CONTENEUR PRINCIPAL --- */
@@ -58,15 +83,24 @@ header {
     flex-direction: column;
     align-items: center;
     gap: 15px;
-    margin-bottom: 20px;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.logo-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
 }
 
 .logo {
-    font-size: 1.8rem;
-    font-weight: bold;
+    font-size: 1.9rem;
+    font-weight: 800;
     letter-spacing: 2px;
     color: #ffffff;
-    text-shadow: 0 0 15px rgba(168, 85, 247, 0.5);
+    text-shadow: 0 0 15px rgba(168, 85, 247, 0.6);
     transition: transform 0.3s ease;
 }
 
@@ -78,25 +112,54 @@ header {
     display: flex;
     align-items: center;
     gap: 10px;
+    font-size: 0.9rem;
+    color: #cbd5e1;
+}
+
+.social-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1.1rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.whatsapp-btn {
+    background: #25d366;
+    box-shadow: 0 0 10px rgba(37, 211, 102, 0.4);
+}
+
+.telegram-btn {
+    background: #0088cc;
+    box-shadow: 0 0 10px rgba(0, 136, 204, 0.4);
+}
+
+.social-btn:hover {
+    transform: translateY(-3px) scale(1.1);
 }
 
 nav {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 15px;
+    gap: 18px;
 }
 
 nav a {
     color: #cbd5e1;
     text-decoration: none;
     font-size: 0.95rem;
+    font-weight: 500;
     position: relative;
     padding-bottom: 4px;
     transition: color 0.3s ease;
 }
 
-/* Ligne néon qui s'étire sous les liens au survol */
 nav a::after {
     content: '';
     position: absolute;
@@ -125,21 +188,21 @@ nav a:hover::after {
     border-radius: 20px;
     font-size: 0.85rem;
     color: #c084fc;
-    margin-bottom: 15px;
+    margin-bottom: 10px;
     animation: pulseBadge 3s infinite ease-in-out;
 }
 
 @keyframes pulseBadge {
     0%, 100% { box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.4); }
-    50% { box-shadow: 0 0 15px 3px rgba(168, 85, 247, 0.2); }
+    50% { box-shadow: 0 0 15px 3px rgba(168, 85, 247, 0.25); }
 }
 
 .welcome-box {
-    margin: 15px 0 25px 0;
+    margin: 5px 0 20px 0;
 }
 
 .welcome-title {
-    font-size: 2.2rem;
+    font-size: 2.3rem;
     font-weight: 800;
     background: linear-gradient(90deg, #ffffff, #c084fc, #38bdf8, #ffffff);
     background-size: 200% auto;
@@ -152,13 +215,13 @@ nav a:hover::after {
     to { background-position: 200% center; }
 }
 
-/* --- ALERTES ET CARTES DE CONTENU --- */
+/* --- ALERTE FRET ET SUIVI DE COLIS --- */
 .alert-box, .card {
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 12px;
+    border-radius: 14px;
     padding: 20px;
-    margin-bottom: 15px;
+    margin-bottom: 16px;
     backdrop-filter: blur(10px);
     transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
@@ -167,18 +230,104 @@ nav a:hover::after {
     margin-bottom: 25px;
 }
 
-/* Effet d'élévation au survol des cartes */
 .card:hover, .alert-box:hover {
     transform: translateY(-5px);
     border-color: rgba(168, 85, 247, 0.5);
     box-shadow: 0 10px 25px -5px rgba(168, 85, 247, 0.2);
 }
 
+.fret-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    font-size: 0.95rem;
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    background-color: #22c55e;
+    border-radius: 50%;
+    flex-shrink: 0;
+    animation: blinkGreen 1.5s infinite;
+}
+
+@keyframes blinkGreen {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+    50% { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
+}
+
+.tracking-box {
+    text-align: center;
+    padding: 20px;
+    background: rgba(168, 85, 247, 0.08);
+    border: 1px solid rgba(168, 85, 247, 0.25);
+    border-radius: 12px;
+    max-width: 450px;
+    margin: 0 auto;
+}
+
+.tracking-box h3 {
+    margin-bottom: 14px;
+    font-size: 1.15rem;
+}
+
+.tracking-box input {
+    text-align: center;
+    font-size: 1rem;
+    letter-spacing: 1px;
+}
+
+#statut-colis-resultat {
+    margin-top: 15px;
+    font-size: 0.95rem;
+}
+
+/* --- CARTE PRINCIPALE & SERVICES --- */
+.route-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.route-desc {
+    color: #cbd5e1;
+    margin-bottom: 15px;
+}
+
+.sub-service-desc {
+    margin-top: 12px;
+    font-size: 0.88rem;
+    color: #94a3b8;
+    text-align: center;
+}
+
+.card h3 {
+    margin-bottom: 8px;
+    color: #f8fafc;
+}
+
+.card p {
+    color: #cbd5e1;
+    font-size: 0.95rem;
+}
+
+.muted-text {
+    color: #94a3b8 !important;
+    margin-top: 5px;
+}
+
+.terms-card p {
+    margin-bottom: 8px;
+    font-size: 0.92rem;
+}
+
 .section-title {
     font-size: 1.4rem;
-    margin: 30px 0 15px 0;
+    margin: 35px 0 15px 0;
     border-left: 3px solid #a855f7;
-    padding-left: 10px;
+    padding-left: 12px;
 }
 
 /* --- FORMULAIRES ET BOUTONS --- */
@@ -189,28 +338,36 @@ input, select, textarea {
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: 8px;
-    color: white;
+    color: #ffffff;
+    font-size: 0.95rem;
     transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+select option {
+    background-color: #0f0a2c;
+    color: #ffffff;
 }
 
 input:focus, select:focus, textarea:focus {
     outline: none;
     border-color: #a855f7;
     background: rgba(255, 255, 255, 0.08);
-    box-shadow: 0 0 12px rgba(168, 85, 247, 0.3);
+    box-shadow: 0 0 12px rgba(168, 85, 247, 0.35);
 }
 
 .btn-action {
+    display: block;
     width: 100%;
     padding: 12px;
     background: linear-gradient(90deg, #6366f1, #a855f7);
     border: none;
     border-radius: 8px;
-    color: white;
+    color: #ffffff;
     font-weight: bold;
+    font-size: 1rem;
+    text-align: center;
+    text-decoration: none;
     cursor: pointer;
-    position: relative;
-    overflow: hidden;
     transition: transform 0.2s ease, box-shadow 0.3s ease;
 }
 
@@ -223,7 +380,40 @@ input:focus, select:focus, textarea:focus {
     transform: scale(0.98);
 }
 
-/* --- CLASSES D'ANIMATIONS JS (SCROLL & RÉSULTATS) --- */
+/* --- PIED DE PAGE --- */
+footer {
+    margin-top: 50px;
+    padding: 30px 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 14px;
+}
+
+footer h3 {
+    letter-spacing: 1.5px;
+    margin-bottom: 15px;
+    color: #c084fc;
+}
+
+.contact-info p {
+    margin-bottom: 8px;
+    color: #cbd5e1;
+    font-size: 0.92rem;
+}
+
+.contact-info i {
+    color: #a855f7;
+    margin-right: 6px;
+}
+
+.copyright {
+    margin-top: 20px;
+    font-size: 0.82rem;
+    color: #64748b;
+}
+
+/* --- CLASSES D'ANIMATIONS JS --- */
 .reveal {
     opacity: 0;
     transform: translateY(30px);
@@ -255,16 +445,25 @@ input:focus, select:focus, textarea:focus {
     75% { transform: translateX(-6px); }
 }
 
-/* --- ADAPTATION POUR GRAND ÉCRAN --- */
+/* --- GRAND ÉCRAN / ORDINATEUR --- */
 @media (min-width: 768px) {
     header {
         flex-direction: row;
         justify-content: space-between;
     }
+
+    .logo-area {
+        align-items: flex-start;
+    }
     
     #services {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
-        gap: 15px;
+        gap: 16px;
     }
-        }
+
+    #services .card {
+        margin-bottom: 0;
+    }
+    }
+    
