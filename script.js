@@ -1,44 +1,85 @@
 document.addEventListener("DOMContentLoaded", function() {
     
-    // --- GESTION DU SUIVI DE COLIS ---
-    const trackingBtn = document.getElementById("trackingBtn");
-    const trackingInput = document.getElementById("trackingInput");
-    const trackingResult = document.getElementById("trackingResult");
-    const statusTitle = document.getElementById("statusTitle");
-    const statusDesc = document.getElementById("statusDesc");
+    // --- 1. ANIMATION D'APPARITION AU DÉFILEMENT (SCROLL REVEAL) ---
+    const elementsToReveal = document.querySelectorAll('.card, .alert-box, .section-title, .welcome-box');
+    elementsToReveal.forEach(el => el.classList.add('reveal'));
 
-    // Ta liste de colis (Tu pourras modifier les statuts ici quand tu le souhaites)
-    const colisData = {
-        "DEX001": { statut: "📦 Reçu à l'entrepôt (Chine)", desc: "Votre colis est bien arrivé à notre entrepôt à Guangzhou et attend le prochain départ." },
-        "DEX002": { statut: "✈️ En transit aérien", desc: "Le colis est dans l'avion en direction du Niger." },
-        "DEX003": { statut: "🇳🇪 Arrivé à destination", desc: "Votre colis est disponible à l'agence Dino Excel de Niamey. Vous pouvez venir le récupérer." }
-    };
+    const revealOnScroll = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+                observer.unobserve(entry.target); // L'animation ne se joue qu'une fois
+            }
+        });
+    }, {
+        threshold: 0.1 // Se déclenche quand 10% de l'élément est visible
+    });
 
-    if (trackingBtn) {
-        trackingBtn.addEventListener("click", function() {
-            const code = trackingInput.value.trim().toUpperCase();
+    elementsToReveal.forEach(el => revealOnScroll.observe(el));
 
-            if (code === "") {
-                alert("Veuillez entrer un numéro de suivi.");
+    // --- 2. GESTION DU SUIVI DE COLIS (VIA FICHIER COLIS.TXT) ---
+    const boutonRecherche = document.getElementById('bouton-recherche-colis') || document.getElementById('trackingBtn');
+    const champSaisie = document.getElementById('num-colis-saisie') || document.getElementById('trackingInput');
+    const zoneResultat = document.getElementById('statut-colis-resultat') || document.getElementById('trackingResult');
+
+    // Fonction utilitaire pour animer la boîte de résultat
+    function animerResultat(element, isError = false) {
+        element.classList.remove('result-pop', 'shake-error');
+        void element.offsetWidth; // Force le redémarrage de l'animation CSS
+        element.classList.add(isError ? 'shake-error' : 'result-pop');
+    }
+
+    if (boutonRecherche && champSaisie && zoneResultat) {
+        boutonRecherche.addEventListener('click', async () => {
+            const saisie = champSaisie.value.trim().toUpperCase();
+            zoneResultat.style.display = "block";
+            
+            if (!saisie) {
+                zoneResultat.innerHTML = "<div style='padding: 10px; background: rgba(239, 68, 68, 0.15); border-left: 4px solid #ef4444; color: #fca5a5; border-radius: 6px;'>Veuillez entrer un numéro de suivi.</div>";
+                animerResultat(zoneResultat, true);
                 return;
             }
 
-            trackingResult.style.display = "block";
+            // Petit indicateur de chargement animé
+            zoneResultat.innerHTML = "<span style='color: #c084fc;'>⏳ Recherche en cours...</span>";
 
-            // Vérification du code saisi
-            if (colisData[code]) {
-                statusTitle.innerText = colisData[code].statut;
-                statusDesc.innerText = colisData[code].desc;
-                statusTitle.style.color = "#c084fc"; // Violet pour le succès
-            } else {
-                statusTitle.innerText = "❌ Code introuvable";
-                statusDesc.innerText = "Ce numéro de suivi ne correspond à aucun colis actif. Vérifiez l'orthographe ou contactez-nous.";
-                statusTitle.style.color = "#ef4444"; // Rouge pour l'erreur
+            try {
+                const reponse = await fetch('./colis.txt');
+                if (!reponse.ok) throw new Error("Fichier introuvable");
+                
+                const texte = await reponse.text();
+                const lignes = texte.split('\n');
+                let statutTrouve = null;
+
+                for (let ligne of lignes) {
+                    if (ligne.toUpperCase().startsWith(saisie)) {
+                        statutTrouve = ligne.substring(ligne.indexOf(':') + 1).trim();
+                        break;
+                    }
+                }
+
+                if (statutTrouve) {
+                    if (statutTrouve.toUpperCase().includes('REJETÉ')) {
+                        zoneResultat.innerHTML = `<div style='padding: 12px; background: rgba(239, 68, 68, 0.15); border-left: 4px solid #ef4444; color: #fca5a5; border-radius: 6px;'>⚠️ ${statutTrouve}</div>`;
+                        animerResultat(zoneResultat, true);
+                    } else {
+                        zoneResultat.innerHTML = `<div style='padding: 12px; background: rgba(56, 189, 248, 0.15); border-left: 4px solid #38bdf8; color: #bae6fd; border-radius: 6px;'>🟢 <strong>Statut :</strong> ${statutTrouve}</div>`;
+                        animerResultat(zoneResultat, false);
+                    }
+                } else {
+                    zoneResultat.innerHTML = `<div style='padding: 12px; background: rgba(234, 88, 12, 0.15); border-left: 4px solid #ea580c; color: #fdba74; border-radius: 6px;'>❌ Aucun colis trouvé avec le numéro <strong>${saisie}</strong>.</div>`;
+                    animerResultat(zoneResultat, true);
+                }
+
+            } catch (err) {
+                zoneResultat.innerHTML = "<div style='padding: 10px; color: #ef4444;'>Erreur lors de la lecture des données. Réessayez.</div>";
+                animerResultat(zoneResultat, true);
+                console.error(err);
             }
         });
     }
 
-    // --- GESTION DU FORMULAIRE DE DEVIS ---
+    // --- 3. GESTION DU FORMULAIRE DE DEVIS ---
     const devisForm = document.getElementById("devisForm");
     if (devisForm) {
         devisForm.addEventListener("submit", function(e) {
@@ -58,51 +99,4 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     }
 });
-// Système de recherche automatique Dino Excel
-document.addEventListener('DOMContentLoaded', () => {
-    const bouton = document.getElementById('bouton-recherche-colis');
-    if (bouton) {
-        bouton.addEventListener('click', async () => {
-            const saisie = document.getElementById('num-colis-saisie').value.trim().toUpperCase();
-            const zoneResultat = document.getElementById('statut-colis-resultat');
-            
-            if (!saisie) {
-                zoneResultat.innerHTML = "<span style='color: red;'>Veuillez entrer un numéro.</span>";
-                return;
-            }
-
-            try {
-                // Le site va lire le fichier colis.txt
-                const reponse = await fetch('./colis.txt');
-                const texte = await reponse.text();
-                
-                // Découpage du fichier ligne par ligne
-                const lignes = texte.split('\n');
-                let statutTrouve = null;
-
-                for (let ligne of lignes) {
-                    if (ligne.toUpperCase().startsWith(saisie)) {
-                        statutTrouve = ligne.substring(ligne.indexOf(':') + 1).trim();
-                        break;
-                    }
-                }
-
-                if (statutTrouve) {
-                    // Si le colis contient le mot REJETÉ, on l'affiche en rouge
-                    if (statutTrouve.toUpperCase().includes('REJETÉ')) {
-                        zoneResultat.innerHTML = `<div style='padding: 10px; background: #fee2e2; border-left: 4px solid #ef4444; color: #991b1b;'>⚠️ ${statutTrouve}</div>`;
-                    } else {
-                        zoneResultat.innerHTML = `<div style='padding: 10px; background: #e0f2fe; border-left: 4px solid #0284c7; color: #0369a1;'>🟢 Statut : ${statutTrouve}</div>`;
-                    }
-                } else {
-                    zoneResultat.innerHTML = "<span style='color: #ea580c;'>Aucun colis trouvé avec ce numéro.</span>";
-                }
-
-            } catch (err) {
-                zoneResultat.innerHTML = "Erreur lors de la recherche. Réessayez.";
-                console.error(err);
-            }
-        });
-    }
-});
-
+                            
